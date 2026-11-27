@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - Manage dashboard access rights per Group and per User (in addition to per Profile)
 
+### Changed
+
+- Make the plugin compatible with the Content Security Policy
+
 ## [1.5.0] - 2026-10-06
 
 ### Added
