@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - Make the plugin compatible with the Content Security Policy
 
+### Fixed
+
+- Fix the profile rights tab freezing the browser and failing to save with many dashboards, and the collections page querying Metabase once per collection
+
 ## [1.4.3] - 2026-10-06
 
 ### Fixed
