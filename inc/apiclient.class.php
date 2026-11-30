@@ -644,28 +644,12 @@ class PluginMetabaseAPIClient extends CommonGLPI
      */
     public function getCards($collection_id = null)
     {
-        if (!$this->checkSession()) {
+        $cards_by_collection = $this->getCardsByCollection();
+        if ($cards_by_collection === false) {
             return false;
         }
 
-        $cards = $this->httpQuery('card');
-
-        if (!is_array($cards)) {
-            return $cards;
-        }
-
-        // Metabase's API returns id:"root" for the root collection, but cards
-        // in it have collection_id: null - normalize before comparing.
-        $normalized_id = $collection_id === 'root' ? null : $collection_id;
-
-        $cards = array_filter(
-            $cards,
-            fn($card) => is_array($card)
-              && array_key_exists('collection_id', $card)
-              && $normalized_id === $card['collection_id'],
-        );
-
-        return $cards;
+        return $cards_by_collection[$collection_id ?? 'root'] ?? [];
     }
 
     /**
