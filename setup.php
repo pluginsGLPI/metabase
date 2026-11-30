@@ -63,8 +63,8 @@ function plugin_init_metabase()
     // add autoload for vendor
     include_once(PLUGINMETABASE_DIR . '/vendor/autoload.php');
 
-    // don't load hooks if plugin not enabled (or glpi not logged)
-    if (!Plugin::isPluginActive('metabase') || !Session::getLoginUserID()) {
+    // don't load hooks if glpi not logged
+    if (!Session::getLoginUserID()) {
         return;
     }
 
@@ -88,6 +88,7 @@ function plugin_init_metabase()
     // profile rights management
     Plugin::registerClass('PluginMetabaseProfileright', ['addtabon' => 'Profile']);
 
+<<<<<<< HEAD
     // group and user rights management
     Plugin::registerClass('PluginMetabaseItemright', ['addtabon' => [Group::class, User::class]]);
     $PLUGIN_HOOKS['item_purge']['metabase'] = [
@@ -98,6 +99,18 @@ function plugin_init_metabase()
     // css & js
     $PLUGIN_HOOKS['add_css']['metabase']        = 'metabase.css';
     $PLUGIN_HOOKS['add_javascript']['metabase'] = 'metabase.js';
+=======
+    // css & js, only on the pages displaying the plugin content
+    $request_uri = $_SERVER['REQUEST_URI'] ?? '';
+    if (
+        str_contains($request_uri, '/front/central.php')
+        || str_contains($request_uri, '/front/config.form.php')
+        || str_contains($request_uri, '/plugins/metabase/')
+    ) {
+        $PLUGIN_HOOKS['add_css']['metabase']        = 'metabase.css';
+        $PLUGIN_HOOKS['add_javascript']['metabase'] = 'metabase.js';
+    }
+>>>>>>> 9a5eccd (Perf profile rights and api calls (#173))
 
     // Encryption
     $PLUGIN_HOOKS['secured_configs']['metabase'] = ['password', 'embedded_token'];

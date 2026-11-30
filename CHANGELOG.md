@@ -11,12 +11,20 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - Manage dashboard access rights per Group and per User (in addition to per Profile)
 
+<<<<<<< HEAD
 ## [1.5.0] - 2026-10-06
 
 ### Added
 
 - GLPI 12 compatibility
 - Local dev environment (Metabase instance + admin/embedding seeding) for plugin development
+=======
+### Fixed
+
+- Fix the profile rights tab freezing the browser and failing to save with many dashboards, and the collections page querying Metabase once per collection
+
+## [1.4.3] - 2026-10-06
+>>>>>>> 9a5eccd (Perf profile rights and api calls (#173))
 
 ### Fixed
 

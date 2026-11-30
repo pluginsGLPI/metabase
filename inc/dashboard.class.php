@@ -109,6 +109,7 @@ class PluginMetabaseDashboard extends CommonDBTM
 
         $dashboards = $apiclient->getDashboards();
         if (is_array($dashboards)) {
+<<<<<<< HEAD
             // User and group rights are resolved once for all dashboards (single query)
             // instead of once per dashboard inside the filter below.
             $viewable  = PluginMetabaseItemright::getViewableDashboardIds(
@@ -124,6 +125,14 @@ class PluginMetabaseDashboard extends CommonDBTM
                     $dashboardId        = (int) $dashboard['id'];
                     $canView            = isset($viewable[$dashboardId])
                         || PluginMetabaseProfileright::canProfileViewDashboard($profileId, $dashboardId) !== 0;
+=======
+            $rights     = PluginMetabaseProfileright::getProfileRights($_SESSION['glpiactiveprofile']['id']);
+            $dashboards = array_filter(
+                $dashboards,
+                function ($dashboard) use ($rights) {
+                    $isEmbeddingEnabled = $dashboard['enable_embedding'];
+                    $canView            = (($rights[$dashboard['id']] ?? 0) & READ) !== 0;
+>>>>>>> 9a5eccd (Perf profile rights and api calls (#173))
 
                     return $isEmbeddingEnabled && $canView;
                 },
