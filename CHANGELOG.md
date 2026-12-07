@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - Make the plugin compatible with the Content Security Policy
 
+### Fixed
+
+- Fix undefined `$CFG_GLPI` in `front/config.form.php` (wrong redirect and PHP warnings when the page is opened directly)
+
 ## [1.5.0] - 2026-10-06
 
 ### Added
