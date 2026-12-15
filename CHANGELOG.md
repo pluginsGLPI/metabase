@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - Make the plugin compatible with the Content Security Policy
 
+### Fixed
+
+- Remove use of deprecated GLPI method to display the last Metabase API error
+
 ## [1.5.0] - 2026-10-06
 
 ### Added

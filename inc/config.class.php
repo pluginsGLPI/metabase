@@ -208,7 +208,12 @@ class PluginMetabaseConfig extends Config
                 if (isset($error['exception'])) {
                     echo $error['exception'];
                 } else {
-                    Html::printCleanArray($error);
+                    // Messages are already escaped by __s()
+                    echo '<ul>';
+                    foreach ($error as $message) {
+                        echo '<li>' . $message . '</li>';
+                    }
+                    echo '</ul>';
                 }
             }
 
